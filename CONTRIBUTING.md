@@ -30,8 +30,10 @@ Run these locally; extend this list here when we add CI or new scripts.
 | `npm run test:coverage` | Coverage report + threshold enforcement |
 | `npx tsc --noEmit`      | TypeScript type-check                   |
 | `npm run build`         | Production build                        |
+| `npm run deploy:s3`     | Build + sync `out/` to S3               |
 
-If you change static export behavior, also run `npm run export` and confirm output under `out/` as in the README.
+If you change static export behavior, run `npm run build` and confirm output under `out/` as in the README.
+Deploy values should live in local `.env` (you can use `.env.example` as template).
 
 ### Coverage policy
 
