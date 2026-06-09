@@ -140,3 +140,6 @@ vite.config.ts.timestamp-*
 
 # Accidental URL-like local files/folders
 https:/
+
+# Local git worktrees for parallel feature work (see CONTRIBUTING.md)
+worktrees/
