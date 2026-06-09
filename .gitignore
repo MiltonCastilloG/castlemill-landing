@@ -143,3 +143,6 @@ https:/
 
 # Local git worktrees for parallel feature work (see CONTRIBUTING.md)
 worktrees/
+
+# current-task info
+current-task/
