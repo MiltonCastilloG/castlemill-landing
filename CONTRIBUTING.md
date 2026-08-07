@@ -117,24 +117,24 @@ Work items can be comma-separated. Prefixes like `fix:` or `chore:` help classif
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `worktrees/<slug>/` | Local git worktree for one branch (gitignored) |
-| `.cursor/agents/start-task.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/start-task.md` | Slash command — launches the subagent |
-| `.cursor/skills/start-task/` | Agent skill + `scripts/start-worktrees.sh` |
+| Path                             | Role                                           |
+| -------------------------------- | ---------------------------------------------- |
+| `worktrees/<slug>/`              | Local git worktree for one branch (gitignored) |
+| `.cursor/agents/start-task.md`   | Subagent definition (YAML frontmatter)         |
+| `.cursor/commands/start-task.md` | Slash command — launches the subagent          |
+| `.cursor/skills/start-task/`     | Agent skill + `scripts/start-worktrees.sh`     |
 
 ### Branch prefixes
 
-| Type | Prefix | Example branch |
-| ---- | ------ | -------------- |
-| Feature | `feature/` | `feature/hero-section` |
-| Fix | `fix/` | `fix/footer-link-404` |
-| Chore | `chore/` | `chore/update-eslint` |
-| Docs | `docs/` | `docs/contributing-worktrees` |
-| Refactor | `refactor/` | `refactor/extract-footer` |
-| Test | `test/` | `test/hero-coverage` |
-| Perf | `perf/` | `perf/lazy-load-images` |
+| Type     | Prefix      | Example branch                |
+| -------- | ----------- | ----------------------------- |
+| Feature  | `feature/`  | `feature/hero-section`        |
+| Fix      | `fix/`      | `fix/footer-link-404`         |
+| Chore    | `chore/`    | `chore/update-eslint`         |
+| Docs     | `docs/`     | `docs/contributing-worktrees` |
+| Refactor | `refactor/` | `refactor/extract-footer`     |
+| Test     | `test/`     | `test/hero-coverage`          |
+| Perf     | `perf/`     | `perf/lazy-load-images`       |
 
 Worktree folders use the slug only (e.g. `worktrees/hero-section`); the branch keeps the prefix (e.g. `feature/hero-section`).
 
@@ -153,27 +153,27 @@ Leaf commands remain usable directly. When orchestrated by Nicki, they receive `
 
 Ten leaf slash commands form a spec → plan → execute → review → triage → commit → push → merge → close pipeline. Each launches an isolated subagent (leaf worker — no nested delegation).
 
-| Step | Command | Writes code? | Output |
-| ---- | ------- | ------------ | ------ |
-| 1. Setup | `/start-task` | No | `worktrees/<slug>/` |
-| State update | `/current-task-update` | No (only context YAML) | `current-task/current-task-context.yaml` |
-| 2. Spec | `/spec-maker` | No (only `current-task/specs/*.yaml`) | `current-task/specs/<slug>.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 3. Plan | `/plan-maker` | No (only `current-task/plans/*.yaml`) | `current-task/plans/<slug>.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 4. Execute | `/execute-plan` | Yes | Implemented changes + `current-task/executions/<slug>.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 5. Review | `/review-execution` | No (only `current-task/reviews/*.yaml`) | `current-task/reviews/<slug>.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 6. Triage review | `/review-triage` | No (only validation, review-input, and next-step YAML) | `current-task/review-validations/rN-validation.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 7. Commit | `/commit-task` | Yes (git commit only) | Local commit + `current-task/commits/<slug>.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 8. Push | `/push-task` | Yes (pre-push base merge + git push) | Remote branch + `current-task/pushes/<slug>.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 9. Merge | `/merge-task` | Yes (merge into `main`, user-directed conflicts) | Merge result + `current-task/merges/<slug>.yaml` |
-| State update | `/current-task-update` | No (only context YAML) | Updated `current-task/current-task-context.yaml` |
-| 10. Close | `/close-task` | Yes (archive + delete task context) | `task-archive/<slug>/summary.yaml`, then deletes `current-task/` |
+| Step             | Command                | Writes code?                                           | Output                                                           |
+| ---------------- | ---------------------- | ------------------------------------------------------ | ---------------------------------------------------------------- |
+| 1. Setup         | `/start-task`          | No                                                     | `worktrees/<slug>/`                                              |
+| State update     | `/current-task-update` | No (only context YAML)                                 | `current-task/current-task-context.yaml`                         |
+| 2. Spec          | `/spec-maker`          | No (only `current-task/specs/*.yaml`)                  | `current-task/specs/<slug>.yaml`                                 |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 3. Plan          | `/plan-maker`          | No (only `current-task/plans/*.yaml`)                  | `current-task/plans/<slug>.yaml`                                 |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 4. Execute       | `/execute-plan`        | Yes                                                    | Implemented changes + `current-task/executions/<slug>.yaml`      |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 5. Review        | `/review-execution`    | No (only `current-task/reviews/*.yaml`)                | `current-task/reviews/<slug>.yaml`                               |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 6. Triage review | `/review-triage`       | No (only validation, review-input, and next-step YAML) | `current-task/review-validations/rN-validation.yaml`             |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 7. Commit        | `/commit-task`         | Yes (git commit only)                                  | Local commit + `current-task/commits/<slug>.yaml`                |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 8. Push          | `/push-task`           | Yes (pre-push base merge + git push)                   | Remote branch + `current-task/pushes/<slug>.yaml`                |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 9. Merge         | `/merge-task`          | Yes (merge into `main`, user-directed conflicts)       | Merge result + `current-task/merges/<slug>.yaml`                 |
+| State update     | `/current-task-update` | No (only context YAML)                                 | Updated `current-task/current-task-context.yaml`                 |
+| 10. Close        | `/close-task`          | Yes (archive + delete task context)                    | `task-archive/<slug>/summary.yaml`, then deletes `current-task/` |
 
 Agent YAML artifacts for the active task live under `current-task/` inside each worktree:
 
@@ -325,11 +325,11 @@ Use `/spec-maker` to analyze a task and write a structured YAML spec before any 
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/spec-maker.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/spec-maker.md` | Slash command — launches the subagent |
-| `.cursor/skills/spec-maker/` | Agent skill + [spec-format.md](.cursor/skills/spec-maker/spec-format.md) |
+| Path                             | Role                                                                     |
+| -------------------------------- | ------------------------------------------------------------------------ |
+| `.cursor/agents/spec-maker.md`   | Subagent definition (YAML frontmatter)                                   |
+| `.cursor/commands/spec-maker.md` | Slash command — launches the subagent                                    |
+| `.cursor/skills/spec-maker/`     | Agent skill + [spec-format.md](.cursor/skills/spec-maker/spec-format.md) |
 
 Spec format is **YAML only** — documented in [spec-format.md](.cursor/skills/spec-maker/spec-format.md).
 
@@ -349,11 +349,11 @@ Use `/plan-maker` to read a spec, explore the worktree codebase, and write a str
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/plan-maker.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/plan-maker.md` | Slash command — launches the subagent |
-| `.cursor/skills/plan-maker/` | Agent skill |
+| Path                             | Role                                   |
+| -------------------------------- | -------------------------------------- |
+| `.cursor/agents/plan-maker.md`   | Subagent definition (YAML frontmatter) |
+| `.cursor/commands/plan-maker.md` | Slash command — launches the subagent  |
+| `.cursor/skills/plan-maker/`     | Agent skill                            |
 
 - Spec schema (input): [spec-format.md](.cursor/skills/spec-maker/spec-format.md)
 - Plan schema (output): [plan-format.md](.cursor/skills/execute-plan/plan-format.md)
@@ -404,11 +404,11 @@ steps:
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/execute-plan.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/execute-plan.md` | Slash command — launches the subagent |
-| `.cursor/skills/execute-plan/` | Agent skill + [plan-format.md](.cursor/skills/execute-plan/plan-format.md) + [execution-format.md](.cursor/skills/execute-plan/execution-format.md) |
+| Path                               | Role                                                                                                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.cursor/agents/execute-plan.md`   | Subagent definition (YAML frontmatter)                                                                                                              |
+| `.cursor/commands/execute-plan.md` | Slash command — launches the subagent                                                                                                               |
+| `.cursor/skills/execute-plan/`     | Agent skill + [plan-format.md](.cursor/skills/execute-plan/plan-format.md) + [execution-format.md](.cursor/skills/execute-plan/execution-format.md) |
 
 Plan format is **YAML only** — documented in [plan-format.md](.cursor/skills/execute-plan/plan-format.md).
 
@@ -440,11 +440,11 @@ With review guidance from `/review-triage`:
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/review-execution.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/review-execution.md` | Slash command — launches the subagent |
-| `.cursor/skills/review-execution/` | Agent skill + [review-format.md](.cursor/skills/review-execution/review-format.md) |
+| Path                                   | Role                                                                               |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| `.cursor/agents/review-execution.md`   | Subagent definition (YAML frontmatter)                                             |
+| `.cursor/commands/review-execution.md` | Slash command — launches the subagent                                              |
+| `.cursor/skills/review-execution/`     | Agent skill + [review-format.md](.cursor/skills/review-execution/review-format.md) |
 
 Review format is **YAML only** — documented in [review-format.md](.cursor/skills/review-execution/review-format.md). Normal review output has only `approved` and `content`; guidance input from `/review-triage` may add `important-considerations`, which is input-only.
 
@@ -474,12 +474,12 @@ Explicit review:
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/review-triage.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/review-triage.md` | Slash command — launches the subagent |
-| `.cursor/skills/review-triage/` | Agent skill + validation/review-guidance schemas |
-| `.cursor/skills/next-step-spec/` | Format skill for follow-up specs consumable by `/plan-maker` |
+| Path                                | Role                                                         |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `.cursor/agents/review-triage.md`   | Subagent definition (YAML frontmatter)                       |
+| `.cursor/commands/review-triage.md` | Slash command — launches the subagent                        |
+| `.cursor/skills/review-triage/`     | Agent skill + validation/review-guidance schemas             |
+| `.cursor/skills/next-step-spec/`    | Format skill for follow-up specs consumable by `/plan-maker` |
 
 Validation format is **YAML only** — documented in [validation-format.md](.cursor/skills/review-triage/validation-format.md).
 
@@ -507,11 +507,11 @@ With a message hint:
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/commit-task.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/commit-task.md` | Slash command — launches the subagent |
-| `.cursor/skills/commit-task/` | Agent skill + [commit-format.md](.cursor/skills/commit-task/commit-format.md) |
+| Path                              | Role                                                                          |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| `.cursor/agents/commit-task.md`   | Subagent definition (YAML frontmatter)                                        |
+| `.cursor/commands/commit-task.md` | Slash command — launches the subagent                                         |
+| `.cursor/skills/commit-task/`     | Agent skill + [commit-format.md](.cursor/skills/commit-task/commit-format.md) |
 
 Commit format is **YAML only**. It records commit SHA, branch, message, included paths, excluded paths, checks, and blockers if no commit was created.
 
@@ -529,11 +529,11 @@ When orchestrated by Nicki, Nicki asks before invoking `/push-task` because it m
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/push-task.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/push-task.md` | Slash command — launches the subagent |
-| `.cursor/skills/push-task/` | Agent skill + [push-format.md](.cursor/skills/push-task/push-format.md) |
+| Path                                  | Role                                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| `.cursor/agents/push-task.md`         | Subagent definition (YAML frontmatter)                                     |
+| `.cursor/commands/push-task.md`       | Slash command — launches the subagent                                      |
+| `.cursor/skills/push-task/`           | Agent skill + [push-format.md](.cursor/skills/push-task/push-format.md)    |
 | `.cursor/skills/conflict-resolution/` | Shared conflict-resolution protocol used when the pre-push merge conflicts |
 
 Push format is **YAML only**. It records the pre-push base merge, remote, branch, pushed commit SHA, upstream, conflict resolutions, suggested next step, and blockers if no push was performed.
@@ -571,12 +571,12 @@ The conflict protocol lives in `.cursor/skills/conflict-resolution/SKILL.md` so 
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/merge-task.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/merge-task.md` | Slash command — launches the subagent |
-| `.cursor/skills/merge-task/` | Agent skill + [merge-format.md](.cursor/skills/merge-task/merge-format.md) |
-| `.cursor/skills/conflict-resolution/` | Shared conflict-resolution protocol used by merge and push |
+| Path                                  | Role                                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| `.cursor/agents/merge-task.md`        | Subagent definition (YAML frontmatter)                                     |
+| `.cursor/commands/merge-task.md`      | Slash command — launches the subagent                                      |
+| `.cursor/skills/merge-task/`          | Agent skill + [merge-format.md](.cursor/skills/merge-task/merge-format.md) |
+| `.cursor/skills/conflict-resolution/` | Shared conflict-resolution protocol used by merge and push                 |
 
 Merge format is **YAML only**. It records source/target branch, conflict files, user resolutions, checks, and blockers if merge did not complete.
 
@@ -594,11 +594,11 @@ Nicki must ask before invoking `/close-task` with: `Time for the feedback woof! 
 
 ### Layout
 
-| Path | Role |
-| ---- | ---- |
-| `.cursor/agents/close-task.md` | Subagent definition (YAML frontmatter) |
-| `.cursor/commands/close-task.md` | Slash command — launches the subagent |
-| `.cursor/skills/close-task/` | Agent skill + [archive-format.md](.cursor/skills/close-task/archive-format.md) |
+| Path                             | Role                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| `.cursor/agents/close-task.md`   | Subagent definition (YAML frontmatter)                                         |
+| `.cursor/commands/close-task.md` | Slash command — launches the subagent                                          |
+| `.cursor/skills/close-task/`     | Agent skill + [archive-format.md](.cursor/skills/close-task/archive-format.md) |
 
 Archive format is **YAML only**. It writes `task-archive/<slug>/summary.yaml` with compact context, task definition, process/iterations, decisions, open questions, and suggestions. It does not copy the full `current-task/` tree.
 

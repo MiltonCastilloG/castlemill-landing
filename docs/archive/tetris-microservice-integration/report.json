@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "schema": "task-archive.v1",
+    "generated_by": "task-archive"
+  },
+  "task": {
+    "slug": "tetris-microservice-integration",
+    "title": "Tetris microservice integration",
+    "original": "Integrate the Tetris microservice into the /tetris route in castlemill-landing. Castlemill-landing consumes the Tetris microfrontend/microservice being prepared in the sibling tetris-clone-frp project (task tetris-clone-frp:1, microfrontend-adaptation) and renders it at the /tetris route.",
+    "type": "feature",
+    "branch": "feature/tetris-microservice-integration"
+  },
+  "story": "/tetris route · iframe embed of tetris-clone-frp's transparent-chrome contract · configurable microservice origin · Play Tetris nav retargeted",
+  "outcome": {
+    "target": "main",
+    "pushed_branch": "feature/tetris-microservice-integration"
+  },
+  "process": [
+    {
+      "step": "describe",
+      "summary": "Story captured: visiting /tetris renders the sibling tetris-clone-frp microservice; Play Tetris nav item links there."
+    },
+    {
+      "step": "spec",
+      "summary": "Spec: new /tetris route consumes tetris-clone-frp's documented transparent-chrome embed contract via configurable origin env var; playTetris nav item retargeted; no new deps, no-commit."
+    },
+    {
+      "step": "subtasks",
+      "summary": "11-item checklist drafted (route, env-configured origin, iframe embed, nav retarget, Header test update, env.example entry, component tests, lint/test/build)."
+    },
+    {
+      "step": "execute",
+      "summary": "All subtasks completed: /tetris route with iframe embed sized to fill the page, origin read from a new public env var (documented in .env.example), playTetris nav item retargeted from /coming-soon to /tetris, Header test updated, new Tetris component tests added, lint/test/build green."
+    },
+    {
+      "step": "fix",
+      "summary": "Prettier formatting fixed on 3 files (Tetris.tsx, Header.test.tsx, LandingBanner.test.tsx); format:check/lint/test re-verified clean, 5 pre-existing unrelated dom.test.ts failures left out of scope."
+    },
+    {
+      "step": "review",
+      "summary": "sheep-review verified the feature diff (9 files) matches spec exactly, fix-pass changes correctly scoped, and the pre-commit hook passes clean end-to-end."
+    },
+    {
+      "step": "sync",
+      "summary": "Initial sync blocked by a pre-existing husky pre-commit failure (stray pnpm-lock.yaml/pnpm-workspace.yaml plus pnpm-installed node_modules breaking @rushstack/eslint-patch resolution; confirmed unrelated to this task's diff by reproducing on base commit with zero changes). Fixed by removing the stray pnpm artifacts, a clean npm install against the existing package-lock.json, and formatting CONTRIBUTING.md with Prettier. Commit ae0f309 'feat: integrate tetris microservice into landing page' created, pre-commit hook passed clean; origin/main was already an ancestor so no merge was needed; pushed feature/tetris-microservice-integration with upstream tracking set up."
+    }
+  ],
+  "decisions": [
+    {
+      "topic": "Pre-commit hook failure scope",
+      "decision": "Treated as a pre-existing repo issue unrelated to this task's diff (reproduced on base commit with zero changes) and fixed as part of the sync fix pass rather than folded into the feature diff."
+    },
+    {
+      "topic": "Post-sync checklist correction",
+      "decision": "A trivial 3-line checklist-bookkeeping correction was applied after sync completed, with user approval."
+    },
+    {
+      "topic": "PR",
+      "decision": "No PR opened — out of scope for sync; branch pushed with upstream tracking only."
+    }
+  ],
+  "open_questions": [],
+  "suggestions": [
+    {
+      "area": "sync",
+      "suggestion": "When a pre-commit hook fails on a task's first sync attempt, check whether it reproduces on the unmodified base commit before assuming the task's diff caused it — stray package-manager artifacts (pnpm files alongside an npm-managed repo) can break hook tooling independent of any feature work.",
+      "evidence": "Stray pnpm-lock.yaml/pnpm-workspace.yaml plus pnpm-installed node_modules broke @rushstack/eslint-patch resolution; reproduced on base commit with zero changes, confirming it predated this task."
+    }
+  ]
+}

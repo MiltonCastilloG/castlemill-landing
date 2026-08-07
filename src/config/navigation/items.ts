@@ -18,7 +18,7 @@ export const NavigationData: NavigationItem[] = [
   },
   {
     id: "playTetris",
-    url: "/coming-soon",
+    url: "/tetris",
   },
   {
     id: "gallery",
