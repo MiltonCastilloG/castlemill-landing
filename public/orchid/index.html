@@ -48,11 +48,13 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
       padding: 0;
+      overflow-x: clip;
       background-color: var(--bg-page);
       background-image:
         radial-gradient(circle at 12% 8%, rgba(184, 122, 134, 0.06) 0%, transparent 35%),
@@ -62,6 +64,13 @@
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+    }
+
+    a,
+    button,
+    input,
+    label {
+      touch-action: manipulation;
     }
 
     /* Accessibility */
@@ -898,6 +907,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 24px;
       margin-bottom: 24px;
+      scroll-margin-top: 20px;
     }
 
     .two-col .section {
@@ -1041,22 +1051,68 @@
 
     /* Responsive (screen only so print keeps desktop multi-column grids) */
     @media screen and (max-width: 780px) {
+      .print-btn {
+        min-height: 44px;
+      }
+
       .hero-card {
-        padding: 30px 24px 28px;
+        padding: 28px 24px 26px;
+        margin-bottom: 22px;
       }
 
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
         text-align: left;
       }
 
       .hero-illustration {
         order: -1;
-        justify-content: flex-start;
+        justify-content: center;
       }
 
       .hero-illustration svg {
-        max-width: 150px;
+        max-width: 148px;
+      }
+
+      /* Sticky horizontally scrollable section nav on mobile */
+      .quick-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        gap: 8px;
+        margin: 0 -20px 22px;
+        padding: 10px 20px;
+        background: rgba(250, 247, 242, 0.92);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-top: 1px solid rgba(230, 223, 211, 0.7);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .quick-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .quick-nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 14px;
+        scroll-snap-align: start;
+      }
+
+      .section,
+      .two-col {
+        scroll-margin-top: 76px;
       }
 
       .cheat-grid {
@@ -1082,9 +1138,171 @@
       .section {
         padding: 24px 20px;
       }
+
+      .btn-primary,
+      .date-input,
+      .btn-ghost {
+        min-height: 44px;
+      }
+
+      /* Prevent iOS Safari zoom on date input focus */
+      .date-input {
+        font-size: 16px;
+      }
+
+      .checklist label {
+        min-height: 48px;
+        padding: 12px 14px;
+      }
+
+      .checklist input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 1px;
+      }
     }
 
-    @media screen and (max-width: 440px) {
+    @media screen and (max-width: 600px) {
+      /* Compact horizontal root cards for easier scanning & tapping */
+      .root-btn {
+        display: grid;
+        grid-template-columns: 88px 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 12px;
+        row-gap: 4px;
+        align-items: center;
+        padding: 11px 12px;
+      }
+
+      .root-swatch-art {
+        grid-row: 1 / -1;
+        height: 58px;
+        padding: 4px;
+      }
+
+      .root-badge {
+        justify-self: start;
+      }
+
+      .tracker-controls {
+        gap: 8px;
+      }
+
+      #water-today-btn {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+
+      .date-input {
+        flex: 1 1 160px;
+        min-width: 0;
+      }
+
+      .btn-ghost {
+        padding: 8px 12px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .page-wrap {
+        padding: 16px max(14px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      }
+
+      .top-bar {
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .gift-pill {
+        font-size: 0.74rem;
+        padding: 6px 11px;
+        gap: 6px;
+      }
+
+      .print-btn {
+        font-size: 0.82rem;
+        padding: 8px 13px;
+      }
+
+      .hero-card {
+        padding: 24px 18px 22px;
+        border-radius: 20px;
+        margin-bottom: 18px;
+      }
+
+      .hero-card::before {
+        inset: 7px;
+        border-radius: 14px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.72rem, 7vw, 2.15rem);
+      }
+
+      .hero-subtitle {
+        font-size: 1.03rem;
+        line-height: 1.4;
+        margin-bottom: 14px;
+      }
+
+      .hero-illustration svg {
+        max-width: 136px;
+      }
+
+      .quick-nav {
+        margin: 0 calc(max(14px, env(safe-area-inset-left)) * -1) 18px;
+        padding: 10px max(14px, env(safe-area-inset-left));
+      }
+
+      .section {
+        padding: 20px 16px;
+        border-radius: 16px;
+        margin-bottom: 18px;
+      }
+
+      .section-header {
+        gap: 8px 10px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+      }
+
+      .section-lead {
+        margin-bottom: 16px;
+      }
+
+      .two-col {
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .cheat-grid {
+        gap: 10px;
+      }
+
+      .cheat-card {
+        padding: 13px 12px;
+        gap: 6px;
+      }
+
+      .cheat-value {
+        font-size: 0.85rem;
+      }
+
+      .leaf-guide,
+      .root-checker,
+      .donts-box,
+      .helper-card,
+      .step-card,
+      .info-card,
+      .trouble-card,
+      .path-card {
+        padding: 15px 14px;
+      }
+
       .path-card {
         flex-direction: column;
         align-items: flex-start;
@@ -1092,7 +1310,20 @@
 
       .stem-art {
         width: 100%;
-        height: 80px;
+        height: 76px;
+      }
+
+      .stem-art svg {
+        max-height: 64px;
+        width: auto;
+      }
+
+      .footer-card {
+        padding: 20px 12px 8px;
+      }
+
+      .footer-quote {
+        font-size: 1.02rem;
       }
     }
 
