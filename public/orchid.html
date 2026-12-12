@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phalaenopsis Orchid Care Guide — A Simple Keepsake Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-tinted: #f4f0e8;
+      --bg-sage-soft: #eef3ef;
+      --bg-blush-soft: #f9f1f2;
+      --bg-amber-soft: #fbf5ea;
+
+      --ink-primary: #2d2b28;
+      --ink-secondary: #5c5852;
+      --ink-muted: #7d776e;
+
+      --forest: #2c4637;
+      --sage: #587862;
+      --sage-light: #8ba893;
+      --blush: #b87a86;
+      --blush-deep: #853d53;
+      --blush-border: #e7cfd4;
+      --border: #e6dfd3;
+      --border-strong: #d5cbb9;
+
+      --shadow-soft: 0 4px 24px rgba(44, 70, 55, 0.05);
+      --shadow-card: 0 2px 12px rgba(45, 43, 40, 0.04);
+      --focus-ring: 0 0 0 3px rgba(44, 70, 55, 0.22);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(184, 122, 134, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 88% 18%, rgba(88, 120, 98, 0.07) 0%, transparent 40%);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 100;
+      background: var(--forest);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      outline: 2.5px solid var(--blush);
+      outline-offset: 2px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2.5px solid var(--forest);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .gift-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--sage);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--forest);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--bg-sage-soft);
+      border-color: var(--sage-light);
+    }
+
+    .print-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Hero Gift Card */
+    .hero-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 44px 40px 40px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(213, 203, 185, 0.55);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin: 0 0 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 4.4vw, 2.85rem);
+      line-height: 1.12;
+      color: var(--forest);
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+    }
+
+    .hero-welcome {
+      margin: 0;
+      color: var(--ink-primary);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--bg-sage-soft);
+      border: 1px solid #d7e4da;
+      border-radius: var(--radius-sm);
+      color: var(--forest);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .hero-note.secret {
+      background: var(--bg-tinted);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .hero-note.secret strong {
+      color: var(--forest);
+    }
+
+    .note-emoji {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 235px;
+      height: auto;
+      display: block;
+    }
+
+    /* Quick Nav Pills */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      transition: all 0.18s ease;
+    }
+
+    .quick-nav a:hover {
+      color: var(--forest);
+      background: var(--bg-sage-soft);
+      border-color: var(--sage-light);
+    }
+
+    /* Sections */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--bg-sage-soft);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.55rem;
+      color: var(--forest);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-lead {
+      color: var(--ink-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 22px;
+    }
+
+    /* Cheat Sheet Grid (with friendly emoji tiles from orchid-3) */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .cheat-card {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cheat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .cheat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .cheat-value {
+      font-size: 0.89rem;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Light Leaf Indicator */
+    .bullet-list {
+      margin: 0 0 20px;
+      padding-left: 20px;
+      color: var(--ink-primary);
+    }
+
+    .bullet-list li {
+      margin-bottom: 8px;
+    }
+
+    .bullet-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .leaf-guide {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .leaf-guide-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+    }
+
+    .leaf-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .leaf-swatch {
+      background: var(--bg-card);
+      border: 1.5px solid var(--sage-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .leaf-swatch.dark {
+      border-color: #7a9482;
+      background: #f4f7f5;
+    }
+
+    .leaf-swatch.ideal {
+      border-color: var(--sage-light);
+      background: #f4faf5;
+    }
+
+    .leaf-swatch.sun {
+      border-color: #d5b27a;
+      background: #fdf9f1;
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50% 4px 50% 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch-dark { background: #23422b; }
+    .swatch-ideal { background: #5e9447; }
+    .swatch-sun { background: linear-gradient(135deg, #d7c462 0%, #c87b5e 100%); }
+
+    .swatch-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .swatch-desc {
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* Interactive Illustrated Root Checker (combines orchid-4 root SVGs + root interactivity + orchid-3 badges) */
+    .root-checker {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .root-checker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .root-checker-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest);
+    }
+
+    .root-checker-hint {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .root-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .root-btn {
+      font-family: var(--font-sans);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.16s ease;
+    }
+
+    .root-btn.hydrated {
+      background: #f4faf5;
+      border-color: #cfe3d3;
+    }
+
+    .root-btn.thirsty {
+      background: #f6f8f9;
+      border-color: #d4dde2;
+    }
+
+    .root-btn.overwatered {
+      background: #fcf5f3;
+      border-color: #ecd6cf;
+    }
+
+    .root-btn:hover {
+      border-color: var(--sage-light);
+      transform: translateY(-1px);
+    }
+
+    .root-btn[aria-pressed="true"] {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(88, 120, 98, 0.16);
+    }
+
+    .root-swatch-art {
+      width: 100%;
+      height: 60px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(45, 43, 40, 0.07);
+    }
+
+    .root-swatch-art svg {
+      width: 100%;
+      max-width: 132px;
+      height: auto;
+    }
+
+    .root-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hydrated .root-badge {
+      background: #d3ead7;
+      color: #1b4b2e;
+    }
+
+    .thirsty .root-badge {
+      background: #dde7ed;
+      color: #234456;
+    }
+
+    .overwatered .root-badge {
+      background: #f2dad2;
+      color: #7e331e;
+    }
+
+    .root-btn-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .root-btn-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .root-result {
+      background: var(--bg-card);
+      border-left: 4px solid var(--sage);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      color: var(--ink-primary);
+    }
+
+    .root-result.status-water {
+      border-left-color: #4f7d99;
+      background: #f5f9fc;
+    }
+
+    .root-result.status-wait {
+      border-left-color: var(--sage);
+      background: #f6faf7;
+    }
+
+    .root-result.status-caution {
+      border-left-color: #b57b45;
+      background: var(--bg-amber-soft);
+    }
+
+    .root-result strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--forest);
+    }
+
+    /* Watering Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .step-card {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Two Don'ts Callout */
+    .donts-box {
+      background: var(--bg-blush-soft);
+      border: 1px solid var(--blush-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .donts-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8f4f5c;
+      margin: 0 0 12px;
+    }
+
+    .donts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .dont-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+    }
+
+    .dont-emoji {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .dont-item strong {
+      color: #7c3f4c;
+    }
+
+    /* Understanding Roots & Pot (from orchid-4) */
+    .roots-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--forest);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    /* Interactive Helper Section (Watering Tracker + Checklist) */
+    .helper-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
+
+    .helper-card {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tracker-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .btn-primary {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: #22382b;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .date-input {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+    }
+
+    .btn-ghost {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px 6px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink-primary);
+    }
+
+    .tracker-output {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    .tracker-window {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--forest);
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .checklist label:hover {
+      border-color: var(--sage-light);
+    }
+
+    .checklist input[type="checkbox"] {
+      accent-color: var(--forest);
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Two-column Comfort & Feeding */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .two-col .section {
+      margin-bottom: 0;
+    }
+
+    .tip-highlight {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg-amber-soft);
+      border: 1px solid #eadcc4;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    /* After Blooms (with illustrated stem pruning diagrams from orchid-4 + emojis from orchid-3) */
+    .bloom-paths {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0 18px;
+    }
+
+    .path-card {
+      border-radius: var(--radius-md);
+      padding: 18px 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .path-card.green-stem {
+      background: var(--bg-sage-soft);
+      border-color: #d1dfd4;
+    }
+
+    .path-card.brown-stem {
+      background: var(--bg-tinted);
+      border-color: var(--border);
+    }
+
+    .stem-art {
+      flex-shrink: 0;
+      width: 64px;
+      height: 94px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .path-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .green-stem .path-tag { color: var(--forest); }
+    .brown-stem .path-tag { color: #83674c; }
+
+    .reassure-bar {
+      background: var(--bg-blush-soft);
+      border: 1px solid var(--blush-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+    }
+
+    /* Troubleshooting Grid */
+    .trouble-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .trouble-card {
+      background: var(--bg-tinted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px;
+    }
+
+    .trouble-sign {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--forest);
+      margin: 0 0 6px;
+    }
+
+    .trouble-cause {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+
+    .trouble-fix {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .footer-card {
+      text-align: center;
+      padding: 28px 24px 12px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin: 0 0 8px;
+    }
+
+    .footer-sub {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Responsive (screen only so print keeps desktop multi-column grids) */
+    @media screen and (max-width: 780px) {
+      .hero-card {
+        padding: 30px 24px 28px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .hero-illustration {
+        order: -1;
+        justify-content: flex-start;
+      }
+
+      .hero-illustration svg {
+        max-width: 150px;
+      }
+
+      .cheat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cheat-grid .cheat-card:last-child {
+        grid-column: span 2;
+      }
+
+      .leaf-swatches,
+      .root-options,
+      .steps-grid,
+      .donts-grid,
+      .roots-info-grid,
+      .helper-grid,
+      .two-col,
+      .bloom-paths,
+      .trouble-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 24px 20px;
+      }
+    }
+
+    @media screen and (max-width: 440px) {
+      .path-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .stem-art {
+        width: 100%;
+        height: 80px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+
+    /* Print Styling — Keepsake Gift Edition */
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      *,
+      *::before,
+      *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        background-color: #faf7f2 !important;
+        background-image: none !important;
+        font-size: 9.2pt;
+        line-height: 1.45;
+        color: var(--ink-primary) !important;
+      }
+
+      .page-wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .skip-link,
+      .top-bar,
+      .quick-nav,
+      .no-print,
+      .root-checker-hint,
+      #root-result {
+        display: none !important;
+      }
+
+      .hero-card {
+        box-shadow: none !important;
+        border: 1px solid var(--border-strong) !important;
+        border-radius: 18px;
+        margin-bottom: 9pt;
+        padding: 15pt 18pt;
+        break-inside: avoid;
+      }
+
+      .hero-card::before {
+        inset: 6px;
+        border-radius: 13px;
+        border-color: rgba(184, 122, 134, 0.38) !important;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.45fr 0.75fr !important;
+        gap: 16pt;
+      }
+
+      .hero-eyebrow {
+        font-size: 7.8pt;
+        margin-bottom: 4pt;
+      }
+
+      .hero-title {
+        font-size: 19.5pt;
+        margin-bottom: 3pt;
+      }
+
+      .hero-subtitle {
+        font-size: 10pt;
+        margin-bottom: 7pt;
+      }
+
+      .hero-welcome {
+        font-size: 9pt;
+        line-height: 1.45;
+      }
+
+      .hero-notes {
+        gap: 5pt;
+        margin-top: 8pt;
+      }
+
+      .hero-note {
+        padding: 6pt 9pt;
+        font-size: 8.3pt;
+      }
+
+      .hero-illustration svg {
+        max-width: 165px;
+      }
+
+      .section {
+        box-shadow: none !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 14px;
+        margin-bottom: 9pt;
+        padding: 11pt 14pt;
+        break-inside: avoid;
+      }
+
+      .section-header {
+        margin-bottom: 7pt;
+      }
+
+      h2 {
+        font-size: 12.8pt;
+      }
+
+      h3 {
+        font-size: 9.8pt;
+        margin-bottom: 4pt;
+      }
+
+      .section-lead {
+        font-size: 8.8pt;
+        margin-bottom: 8pt;
+      }
+
+      .cheat-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 6pt;
+      }
+
+      .cheat-card {
+        padding: 8pt 7pt;
+        gap: 4pt;
+      }
+
+      .cheat-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 0.95rem;
+      }
+
+      .cheat-label {
+        font-size: 7pt;
+      }
+
+      .cheat-value {
+        font-size: 8pt;
+        line-height: 1.35;
+      }
+
+      .bullet-list {
+        margin-bottom: 8pt;
+        font-size: 8.8pt;
+      }
+
+      .bullet-list li {
+        margin-bottom: 3pt;
+      }
+
+      .leaf-guide,
+      .root-checker {
+        padding: 9pt 11pt;
+        margin-bottom: 8pt;
+      }
+
+      .leaf-guide-title,
+      .root-checker-header {
+        margin-bottom: 7pt;
+      }
+
+      .steps-grid,
+      .leaf-swatches,
+      .root-options {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 7pt;
+        margin-bottom: 8pt;
+      }
+
+      .root-options {
+        margin-bottom: 0;
+      }
+
+      .leaf-swatch {
+        padding: 8pt 9pt;
+      }
+
+      .swatch-name {
+        font-size: 8.4pt;
+      }
+
+      .swatch-desc {
+        font-size: 7.9pt;
+      }
+
+      .root-btn {
+        padding: 7pt 8pt;
+        gap: 4pt;
+        box-shadow: none !important;
+      }
+
+      .root-btn[aria-pressed="true"] {
+        border-color: #cfe3d3 !important;
+        box-shadow: none !important;
+      }
+
+      .root-swatch-art {
+        height: 44px;
+      }
+
+      .root-btn-title {
+        font-size: 8.6pt;
+      }
+
+      .root-btn-sub {
+        font-size: 7.7pt;
+      }
+
+      .step-card,
+      .donts-box,
+      .info-card,
+      .path-card,
+      .trouble-card {
+        padding: 9pt 10pt;
+      }
+
+      .step-badge {
+        width: 21px;
+        height: 21px;
+        font-size: 7.8pt;
+        margin-bottom: 5pt;
+      }
+
+      .step-card p,
+      .dont-item,
+      .info-card p,
+      .trouble-fix {
+        font-size: 8.3pt;
+        line-height: 1.42;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 9pt;
+        margin-bottom: 9pt;
+      }
+
+      .tip-highlight {
+        margin-top: 8pt;
+        padding: 7pt 9pt;
+        font-size: 8.2pt;
+      }
+
+      .bloom-paths,
+      .trouble-grid,
+      .donts-grid,
+      .roots-info-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8pt;
+      }
+
+      .bloom-paths {
+        margin: 8pt 0 8pt;
+      }
+
+      .stem-art {
+        width: 54px;
+        height: 78px;
+      }
+
+      .reassure-bar {
+        padding: 7pt 10pt;
+        font-size: 8.4pt;
+      }
+
+      .trouble-sign {
+        font-size: 9.4pt;
+        margin-bottom: 3pt;
+      }
+
+      .trouble-cause {
+        font-size: 7.3pt;
+        margin-bottom: 5pt;
+      }
+
+      .footer-card {
+        padding: 6pt 10pt 0;
+        break-inside: avoid;
+      }
+
+      .footer-quote {
+        font-size: 10pt;
+        margin-bottom: 2pt;
+      }
+
+      .footer-sub {
+        font-size: 7.8pt;
+      }
+
+      .trouble-card,
+      .step-card,
+      .path-card,
+      .root-btn,
+      .info-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to care guide</a>
+
+  <div class="page-wrap">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="gift-pill">
+        <span aria-hidden="true">🌸</span>
+        A Keepsake Plant Guide
+      </div>
+      <button class="print-btn" type="button" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save PDF
+      </button>
+    </div>
+
+    <!-- Hero Gift Card -->
+    <header class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow">Welcome to plant parenthood</p>
+          <h1 class="hero-title">Phalaenopsis Orchid Care Guide</h1>
+          <p class="hero-subtitle">A simple, stress-free guide for first-time plant owners</p>
+          <p class="hero-welcome">
+            Meet your new <strong>Phalaenopsis</strong> (also called a <strong>Moth Orchid</strong>)—one of the easiest, longest-blooming houseplants you can own. You don't need a green thumb or daily routines; in fact, orchids thrive on a little gentle neglect.
+          </p>
+          <div class="hero-notes">
+            <div class="hero-note secret">
+              <span class="note-emoji" aria-hidden="true">🌿</span>
+              <div>
+                <strong>The one secret to know:</strong> In nature, moth orchids grow on tree trunks, not in dirt. That's why yours lives in chunky bark—its roots love a quick drink followed by plenty of air.
+              </div>
+            </div>
+            <div class="hero-note">
+              <span class="note-emoji" aria-hidden="true">✨</span>
+              <div>
+                <strong>Golden rule:</strong> When in doubt, wait another day before watering.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Botanical Orchid SVG (with subtle aerial roots peeking over the rim) -->
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft background aura -->
+            <circle cx="114" cy="122" r="88" fill="#F6F1E9" />
+            <!-- Pot -->
+            <path d="M74 192H150L142 232C141 236 138 239 133 239H91C86 239 83 236 82 232L74 192Z" fill="#E9DFD1" stroke="#CBBCA6" stroke-width="1.5" />
+            <rect x="70" y="185" width="84" height="10" rx="5" fill="#F2EAE0" stroke="#CBBCA6" stroke-width="1.5" />
+            <!-- Subtle silvery aerial roots peeking over rim -->
+            <path d="M88 185C79 181 71 183 66 190" stroke="#9EA8A6" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M138 185C148 180 156 182 161 189" stroke="#9EA8A6" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Broad Orchid Leaves -->
+            <path d="M112 185C92 178 65 170 50 156C66 151 95 162 112 178Z" fill="#587862" />
+            <path d="M112 185C132 177 160 169 175 154C158 149 130 161 112 178Z" fill="#46644F" />
+            <path d="M112 185C98 168 78 153 68 138C85 138 103 156 112 176Z" fill="#6F9078" />
+            <!-- Graceful Arched Stem -->
+            <path d="M112 184C112 145 104 108 118 72C127 49 145 38 162 39" stroke="#3F5D49" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Small Bud at Tip -->
+            <ellipse cx="166" cy="40" rx="6" ry="4.5" transform="rotate(14 166 40)" fill="#E2BCC4" stroke="#B87A86" stroke-width="1.2" />
+            <!-- Top Bloom -->
+            <g transform="translate(136 56)">
+              <ellipse cx="-14" cy="-2" rx="13" ry="10" transform="rotate(-18 -14 -2)" fill="#FAF2F4" stroke="#C9929D" stroke-width="1.2" />
+              <ellipse cx="14" cy="-2" rx="13" ry="10" transform="rotate(18 14 -2)" fill="#FAF2F4" stroke="#C9929D" stroke-width="1.2" />
+              <ellipse cx="0" cy="-14" rx="8.5" ry="12" fill="#FDF8F9" stroke="#C9929D" stroke-width="1.2" />
+              <ellipse cx="-8" cy="11" rx="7.5" ry="10" transform="rotate(24 -8 11)" fill="#F7EAEF" stroke="#C9929D" stroke-width="1.2" />
+              <ellipse cx="8" cy="11" rx="7.5" ry="10" transform="rotate(-24 8 11)" fill="#F7EAEF" stroke="#C9929D" stroke-width="1.2" />
+              <path d="M-5 0C-5 -4 5 -4 5 0C5 6 2 10 0 11C-2 10 -5 6 -5 0Z" fill="#C98390" />
+              <circle cx="0" cy="0" r="2.6" fill="#E9C46A" />
+            </g>
+            <!-- Lower Left Bloom -->
+            <g transform="translate(105 94) scale(0.92)">
+              <ellipse cx="-15" cy="-1" rx="14" ry="10.5" transform="rotate(-14 -15 -1)" fill="#FFFFFF" stroke="#C9929D" stroke-width="1.3" />
+              <ellipse cx="15" cy="-1" rx="14" ry="10.5" transform="rotate(14 15 -1)" fill="#FFFFFF" stroke="#C9929D" stroke-width="1.3" />
+              <ellipse cx="0" cy="-14" rx="9" ry="12.5" fill="#FDF8F9" stroke="#C9929D" stroke-width="1.3" />
+              <ellipse cx="-8" cy="11" rx="8" ry="10.5" transform="rotate(22 -8 11)" fill="#F9EFF2" stroke="#C9929D" stroke-width="1.3" />
+              <ellipse cx="8" cy="11" rx="8" ry="10.5" transform="rotate(-22 8 11)" fill="#F9EFF2" stroke="#C9929D" stroke-width="1.3" />
+              <path d="M-5.5 0C-5.5 -4 5.5 -4 5.5 0C5.5 6.5 2 10.5 0 11.5C-2 10.5 -5.5 6.5 -5.5 0Z" fill="#B87A86" />
+              <circle cx="0" cy="0" r="2.8" fill="#E9C46A" />
+            </g>
+            <!-- Lower Right Bloom -->
+            <g transform="translate(132 118) scale(0.78)">
+              <ellipse cx="-14" cy="-2" rx="13" ry="10" transform="rotate(-16 -14 -2)" fill="#FAF2F4" stroke="#C9929D" stroke-width="1.4" />
+              <ellipse cx="14" cy="-2" rx="13" ry="10" transform="rotate(16 14 -2)" fill="#FAF2F4" stroke="#C9929D" stroke-width="1.4" />
+              <ellipse cx="0" cy="-13" rx="8.5" ry="11.5" fill="#FFFFFF" stroke="#C9929D" stroke-width="1.4" />
+              <ellipse cx="-8" cy="10" rx="7.5" ry="10" transform="rotate(24 -8 10)" fill="#F7EAEF" stroke="#C9929D" stroke-width="1.4" />
+              <ellipse cx="8" cy="10" rx="7.5" ry="10" transform="rotate(-24 8 10)" fill="#F7EAEF" stroke="#C9929D" stroke-width="1.4" />
+              <path d="M-5 0C-5 -4 5 -4 5 0C5 6 2 10 0 11C-2 10 -5 6 -5 0Z" fill="#C98390" />
+              <circle cx="0" cy="0" r="2.6" fill="#E9C46A" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Navigation -->
+    <nav class="quick-nav" aria-label="Guide sections">
+      <a href="#cheat-sheet">Cheat Sheet</a>
+      <a href="#light">Light</a>
+      <a href="#watering">Watering &amp; Roots</a>
+      <a href="#roots-pot">Roots &amp; Pot</a>
+      <a href="#helper">Watering Helper</a>
+      <a href="#comfort">Comfort &amp; Feeding</a>
+      <a href="#after-blooms">After Blooms</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+
+    <main id="main-content">
+      <!-- Quick Cheat Sheet -->
+      <section id="cheat-sheet" class="section">
+        <div class="section-header">
+          <h2>Quick Cheat Sheet</h2>
+        </div>
+        <div class="cheat-grid">
+          <div class="cheat-card">
+            <span class="cheat-icon" aria-hidden="true">☀️</span>
+            <span class="cheat-label">Light</span>
+            <span class="cheat-value">Bright, indirect light (no harsh direct sun)</span>
+          </div>
+
+          <div class="cheat-card">
+            <span class="cheat-icon" aria-hidden="true">💧</span>
+            <span class="cheat-label">Water</span>
+            <span class="cheat-value">Every 7–10 days, when roots turn silvery-gray</span>
+          </div>
+
+          <div class="cheat-card">
+            <span class="cheat-icon" aria-hidden="true">🌡️</span>
+            <span class="cheat-label">Temperature</span>
+            <span class="cheat-value">Comfortable room temp (65–80°F / 18–27°C)</span>
+          </div>
+
+          <div class="cheat-card">
+            <span class="cheat-icon" aria-hidden="true">☁️</span>
+            <span class="cheat-label">Humidity</span>
+            <span class="cheat-value">Normal home humidity is completely fine</span>
+          </div>
+
+          <div class="cheat-card">
+            <span class="cheat-icon" aria-hidden="true">🌬️</span>
+            <span class="cheat-label">Airflow</span>
+            <span class="cheat-value">Away from cold drafts, heaters &amp; AC vents</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Light -->
+      <section id="light" class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2>Light: Bright, Never Direct</h2>
+        </div>
+        <ul class="bullet-list">
+          <li>Place your orchid near an <strong>east- or west-facing window</strong>, or a few feet back from a sunny south-facing window (or behind a sheer curtain).</li>
+          <li><strong>Avoid harsh direct sun</strong>, which can scorch the leaves and leave brown or bleached patches.</li>
+        </ul>
+
+        <div class="leaf-guide">
+          <p class="leaf-guide-title">Quick Leaf-Color Check</p>
+          <div class="leaf-swatches">
+            <div class="leaf-swatch dark">
+              <span class="swatch-dot swatch-dark" aria-hidden="true"></span>
+              <div>
+                <span class="swatch-name">Very Dark Green</span>
+                <span class="swatch-desc">Wants a bit more light. Move it a little closer to a bright window.</span>
+              </div>
+            </div>
+            <div class="leaf-swatch ideal">
+              <span class="swatch-dot swatch-ideal" aria-hidden="true"></span>
+              <div>
+                <span class="swatch-name">Bright Grassy Green</span>
+                <span class="swatch-desc">Just right! Your orchid is loving its spot.</span>
+              </div>
+            </div>
+            <div class="leaf-swatch sun">
+              <span class="swatch-dot swatch-sun" aria-hidden="true"></span>
+              <div>
+                <span class="swatch-name">Yellowing / Red Edges</span>
+                <span class="swatch-desc">Too much direct sun. Pull it back or add a sheer curtain.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Watering -->
+      <section id="watering" class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2>Watering: Less Is More</h2>
+        </div>
+        <p class="section-lead">
+          Overwatering is the #1 mistake beginners make. Store-bought orchids usually sit in a <strong>clear plastic inner pot</strong> tucked inside a decorative outer pot—which makes checking easy! Lift the clear pot out and peek at the roots.
+        </p>
+
+        <!-- Interactive Illustrated Root Color Guide -->
+        <div class="root-checker">
+          <div class="root-checker-header">
+            <span class="root-checker-label">Root Color Check — What do you see?</span>
+            <span class="root-checker-hint no-print">Tap a root card for advice</span>
+          </div>
+          <div class="root-options" role="group" aria-label="Orchid root color selector">
+            <button type="button" class="root-btn hydrated" data-root="green" aria-pressed="true">
+              <span class="root-swatch-art" aria-hidden="true">
+                <svg width="132" height="50" viewBox="0 0 132 50" fill="none">
+                  <rect x="18" y="8" width="16" height="8" rx="3" fill="#D9CBB9" opacity="0.6"/>
+                  <rect x="86" y="34" width="18" height="8" rx="3" fill="#D9CBB9" opacity="0.6"/>
+                  <path d="M12 17c20 14 44-8 66 4 14 8 26 4 40-5" stroke="#3F8E4E" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M14 16c20 14 44-8 66 4 14 8 26 4 38-5" stroke="#6BC077" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+                  <path d="M18 36c24-8 46 6 72-2 12-4 20-2 28 3" stroke="#53A360" stroke-width="9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="root-badge">I'm Good</span>
+              <span>
+                <span class="root-btn-title">Bright Green &amp; Plump</span>
+                <span class="root-btn-sub">Still hydrated — wait a few days</span>
+              </span>
+            </button>
+
+            <button type="button" class="root-btn thirsty" data-root="silver" aria-pressed="false">
+              <span class="root-swatch-art" aria-hidden="true">
+                <svg width="132" height="50" viewBox="0 0 132 50" fill="none">
+                  <rect x="20" y="32" width="16" height="8" rx="3" fill="#D9CBB9" opacity="0.55"/>
+                  <rect x="84" y="8" width="18" height="8" rx="3" fill="#D9CBB9" opacity="0.55"/>
+                  <path d="M12 17c20 14 44-8 66 4 14 8 26 4 40-5" stroke="#909CA1" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M15 16c20 14 44-8 66 4 14 8 26 4 36-5" stroke="#C5CED2" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M18 36c24-8 46 6 72-2 12-4 20-2 28 3" stroke="#A7B2B7" stroke-width="8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="root-badge">Water Me</span>
+              <span>
+                <span class="root-btn-title">Silvery-Gray &amp; Dry</span>
+                <span class="root-btn-sub">Dry bark — ready for a drink!</span>
+              </span>
+            </button>
+
+            <button type="button" class="root-btn overwatered" data-root="brown" aria-pressed="false">
+              <span class="root-swatch-art" aria-hidden="true">
+                <svg width="132" height="50" viewBox="0 0 132 50" fill="none">
+                  <rect x="16" y="10" width="16" height="8" rx="3" fill="#C9B7A6" opacity="0.55"/>
+                  <rect x="92" y="30" width="16" height="8" rx="3" fill="#C9B7A6" opacity="0.55"/>
+                  <path d="M14 20c20 10 42-6 62 4 14 7 24 2 38-5" stroke="#764E3C" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M22 36c20-6 42 5 64-2 10-3 18-2 28 3" stroke="#533528" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="root-badge">Too Wet</span>
+              <span>
+                <span class="root-btn-title">Brown &amp; Mushy</span>
+                <span class="root-btn-sub">Too much moisture — let dry</span>
+              </span>
+            </button>
+          </div>
+          <div id="root-result" class="root-result status-wait" aria-live="polite">
+            <strong>🌿 Hold off—no water needed yet!</strong>
+            Plump, green roots (or condensation inside the pot) mean your orchid still has plenty of moisture. Tuck it back into its outer pot and check again in 3–4 days.
+          </div>
+        </div>
+
+        <!-- How to Water -->
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-badge">1</span>
+            <h3>Take It to the Sink</h3>
+            <p>Lift out the <strong>clear plastic inner pot</strong> and bring it to the sink (leave the decorative outer pot dry).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">2</span>
+            <h3>Rinse or Soak Gently</h3>
+            <p>Run <strong>lukewarm tap water</strong> through the bark and roots for 15–20 seconds—or soak the inner pot in a bowl of lukewarm water for 10 minutes.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">3</span>
+            <h3>Drain Completely</h3>
+            <p>Let all excess water drip out before placing it back in the decorative pot. Orchids hate "wet feet" (standing water).</p>
+          </div>
+        </div>
+
+        <!-- Two Quick Don'ts -->
+        <div class="donts-box">
+          <p class="donts-title">Two Quick Don'ts</p>
+          <div class="donts-grid">
+            <div class="dont-item">
+              <span class="dont-emoji" aria-hidden="true">🧊</span>
+              <div>
+                <strong>Skip the ice cubes:</strong> Orchids are tropical plants—freezing water can shock and damage their roots. Lukewarm tap water is much kinder.
+              </div>
+            </div>
+            <div class="dont-item">
+              <span class="dont-emoji" aria-hidden="true">💦</span>
+              <div>
+                <strong>Keep water out of the crown:</strong> Avoid pooling water in the center pocket where the leaves meet. If any splashes in, gently dab it dry with a paper towel.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Understanding the Roots & Pot (from orchid-4) -->
+      <section id="roots-pot" class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2>Understanding the Roots &amp; Pot</h2>
+        </div>
+        <div class="roots-info-grid">
+          <div class="info-card">
+            <h3><span aria-hidden="true">🌿</span> Aerial roots are totally normal</h3>
+            <p>
+              Notice silvery-gray roots wandering up and out of the pot? Those are healthy <strong>air roots</strong> absorbing moisture from the air, just like they would on a tree branch. <strong>Don't cut them off!</strong>
+            </p>
+          </div>
+          <div class="info-card">
+            <h3><span aria-hidden="true">🪴</span> Don't repot right away</h3>
+            <p>
+              Orchids actually like feeling cozy in their pot. Your plant will be happy in its current mix for <strong>1–2 years</strong>. When you eventually repot (after blooming), use chunky orchid bark—never regular potting soil.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Helper: Watering Day Tracker & First-Day Checklist -->
+      <section id="helper" class="section no-print">
+        <div class="section-header">
+          <span class="section-num">Helper</span>
+          <h2>Your Orchid Check-In</h2>
+        </div>
+        <div class="helper-grid">
+          <div class="helper-card">
+            <div>
+              <h3>Watering-Day Helper</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+                Log when you last watered to see your next suggested root-check window (7–10 days later). Saved right here in your browser.
+              </p>
+              <div class="tracker-controls">
+                <button type="button" id="water-today-btn" class="btn-primary">💧 I watered it today</button>
+                <input type="date" id="water-date-input" class="date-input" aria-label="Pick last watering date" />
+                <button type="button" id="water-reset-btn" class="btn-ghost" hidden>Clear</button>
+              </div>
+            </div>
+            <div id="tracker-output" class="tracker-output">
+              <span style="color: var(--ink-muted);">No watering logged yet.</span>
+              <span class="tracker-window">Check the roots first—water only when silvery-gray.</span>
+            </div>
+          </div>
+
+          <div class="helper-card">
+            <div>
+              <h3>First-Day Setup Checklist</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+                Four tiny steps to help your new orchid settle right in:
+              </p>
+              <ul class="checklist" id="setup-checklist">
+                <li>
+                  <label>
+                    <input type="checkbox" data-check-id="spot" />
+                    <span>Found a bright spot with indirect light (no harsh sun)</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-check-id="pot" />
+                    <span>Checked that there's no standing water in the outer pot</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-check-id="drafts" />
+                    <span>Placed away from heaters, AC vents, and cold drafts</span>
+                  </label>
+                </li>
+                <li>
+                  <label>
+                    <input type="checkbox" data-check-id="fruit" />
+                    <span>Kept away from the fruit bowl (bananas &amp; apples!)</span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 & 5: Comfort & Feeding -->
+      <div id="comfort" class="two-col">
+        <section class="section">
+          <div class="section-header">
+            <span class="section-num">04</span>
+            <h2>Comfort &amp; Placement</h2>
+          </div>
+          <ul class="bullet-list" style="margin-bottom: 0;">
+            <li>If you're comfortable in a room, your orchid is too (<strong>65–80°F / 18–27°C</strong>).</li>
+            <li>Keep it away from <strong>cold window drafts, radiators, and AC vents</strong>.</li>
+          </ul>
+          <div class="tip-highlight">
+            <span class="note-emoji" aria-hidden="true">🍎</span>
+            <div>
+              <strong>Surprising tip:</strong> Keep your orchid away from <strong>ripening fruit</strong> like bananas or apples. Fruit releases ethylene gas, which makes orchid flowers drop early!
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <span class="section-num">05</span>
+            <h2>Feeding (Optional)</h2>
+          </div>
+          <ul class="bullet-list" style="margin-bottom: 0;">
+            <li>Your orchid <strong>doesn't need fertilizer right away</strong> while it's in full bloom—no rush at all.</li>
+            <li>Once blooms finish or during spring and summer growth, mix in a liquid <strong>orchid fertilizer at half strength</strong> about once a month when watering.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- 6. After Blooms (with stem pruning diagrams from orchid-4 + emojis from orchid-3) -->
+      <section id="after-blooms" class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2>When the Flowers Fall</h2>
+        </div>
+        <p class="section-lead">
+          Phalaenopsis blooms typically last <strong>2 to 3 months</strong> (sometimes even longer). When the flowers eventually wilt and drop, <strong>your plant is not dead!</strong> It's simply taking a well-earned rest.
+        </p>
+
+        <div class="bloom-paths">
+          <div class="path-card green-stem">
+            <div class="stem-art" aria-hidden="true">
+              <svg width="54" height="84" viewBox="0 0 54 84" fill="none">
+                <path d="M27 78c-10-1-17-6-20-12 8-2 16 2 20 8" fill="#6D8C7C"/>
+                <path d="M27 78c10-1 17-6 20-12-8-2-16 2-20 8" fill="#4E7361"/>
+                <path d="M27 76V10" stroke="#3F8356" stroke-width="4" stroke-linecap="round"/>
+                <path d="M27 56l-7-4 2 7 5 1z" fill="#3F8356"/>
+                <path d="M27 38l8-5-2 8-6 1z" fill="#3F8356"/>
+                <line x1="10" y1="27" x2="44" y2="27" stroke="#B65B77" stroke-width="2" stroke-dasharray="3 3"/>
+                <circle cx="10" cy="27" r="2.2" fill="#B65B77"/>
+              </svg>
+            </div>
+            <div>
+              <span class="path-tag">Option A · Stem stays green</span>
+              <h3>🌿 Trim Above a Node</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+                Look for the little triangular bumps (nodes) along the stem. Snip just above one—your orchid may grow a brand-new side branch of flowers!
+              </p>
+            </div>
+          </div>
+
+          <div class="path-card brown-stem">
+            <div class="stem-art" aria-hidden="true">
+              <svg width="54" height="84" viewBox="0 0 54 84" fill="none">
+                <path d="M27 78c-10-1-17-6-20-12 8-2 16 2 20 8" fill="#6D8C7C"/>
+                <path d="M27 78c10-1 17-6 20-12-8-2-16 2-20 8" fill="#4E7361"/>
+                <path d="M27 76V12" stroke="#AE8852" stroke-width="4" stroke-linecap="round"/>
+                <line x1="10" y1="62" x2="44" y2="62" stroke="#B65B77" stroke-width="2" stroke-dasharray="3 3"/>
+                <circle cx="10" cy="62" r="2.2" fill="#B65B77"/>
+              </svg>
+            </div>
+            <div>
+              <span class="path-tag">Option B · Stem turns yellow or brown</span>
+              <h3>🍂 Snip Near the Base</h3>
+              <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+                Trim the dried stem off cleanly near the base of the leaves. This lets the plant put its energy into growing strong roots and new leaves.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reassure-bar">
+          Keep caring for the leaves and roots as usual. A gentle natural dip in nighttime temperatures in autumn or winter (around 60–65°F / 15–18°C) usually inspires a brand-new flower spike next season.
+        </div>
+      </section>
+
+      <!-- 7. Troubleshooting -->
+      <section id="troubleshooting" class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2>Quick Troubleshooting</h2>
+        </div>
+        <div class="trouble-grid">
+          <div class="trouble-card">
+            <h3 class="trouble-sign">Wrinkled, limp leaves</h3>
+            <span class="trouble-cause">Dehydration (dry or damaged roots)</span>
+            <p class="trouble-fix">
+              Peek at the roots: if they're dry and silvery, give it a good 10-minute soak. If they're brown and mushy, let the pot dry out completely and water less often.
+            </p>
+          </div>
+
+          <div class="trouble-card">
+            <h3 class="trouble-sign">One bottom leaf turns yellow</h3>
+            <span class="trouble-cause">Completely normal aging</span>
+            <p class="trouble-fix">
+              Orchids naturally shed their oldest bottom leaf over time. Let it dry and fall off on its own—nothing to worry about! (If multiple leaves yellow fast, check for overwatering or sunburn.)
+            </p>
+          </div>
+
+          <div class="trouble-card">
+            <h3 class="trouble-sign">Unopened buds fall off</h3>
+            <span class="trouble-cause">Sudden temperature change or travel stress</span>
+            <p class="trouble-fix">
+              Move your orchid to a steadier spot away from vents, exterior doors, heaters, or chilly window glass. New plants also occasionally drop a bud or two while adjusting.
+            </p>
+          </div>
+
+          <div class="trouble-card">
+            <h3 class="trouble-sign">Roots growing out of the pot</h3>
+            <span class="trouble-cause">Totally normal aerial roots</span>
+            <p class="trouble-fix">
+              Leave them be! In the wild, orchids grow on tree branches and use these silvery aerial roots to drink moisture from the air.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-card">
+      <p class="footer-quote">Enjoy your new green roommate—bright indirect light, silvery roots mean water, and never wet feet.</p>
+      <p class="footer-sub">Phalaenopsis (Moth Orchid) Keepsake Care Guide</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Interactive Root-Color Checker */
+      const rootData = {
+        green: {
+          cls: 'status-wait',
+          title: '🌿 Hold off—no water needed yet!',
+          body: 'Plump, green roots (or condensation inside the pot) mean your orchid still has plenty of moisture. Tuck it back into its outer pot and check again in 3–4 days.'
+        },
+        silver: {
+          cls: 'status-water',
+          title: '💧 Time to water!',
+          body: 'Silvery-gray roots and dry bark/moss mean your orchid is ready for a drink (usually every 7–10 days). Take the clear pot to the sink for a lukewarm rinse or 10-minute soak, keep the crown dry, and drain completely.'
+        },
+        brown: {
+          cls: 'status-caution',
+          title: '⚠️ Pause watering and let it breathe.',
+          body: 'Brown, mushy roots are a sign of too much moisture. Make sure no water is sitting in the outer pot, let the bark dry out thoroughly, and wait longer between waterings.'
+        }
+      };
+
+      const rootButtons = document.querySelectorAll('.root-btn');
+      const rootResult = document.getElementById('root-result');
+
+      rootButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-root');
+          const info = rootData[key];
+          if (!info) return;
+
+          rootButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          rootResult.className = 'root-result ' + info.cls;
+          rootResult.innerHTML = '<strong>' + info.title + '</strong>' + info.body;
+        });
+      });
+
+      /* 2. Watering-Day Helper (persisted in localStorage) */
+      const WATER_KEY = 'orchid_last_watered_date';
+      const todayBtn = document.getElementById('water-today-btn');
+      const dateInput = document.getElementById('water-date-input');
+      const resetBtn = document.getElementById('water-reset-btn');
+      const trackerOutput = document.getElementById('tracker-output');
+
+      function toISODate(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function parseLocalDate(iso) {
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function formatNiceDate(date) {
+        return date.toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+      }
+
+      function addDays(date, days) {
+        const copy = new Date(date.getTime());
+        copy.setDate(copy.getDate() + days);
+        return copy;
+      }
+
+      function renderWaterTracker(iso) {
+        if (!iso) {
+          dateInput.value = '';
+          resetBtn.hidden = true;
+          trackerOutput.innerHTML =
+            '<span style="color: var(--ink-muted);">No watering logged yet.</span>' +
+            '<span class="tracker-window">Check the roots first—water only when silvery-gray.</span>';
+          return;
+        }
+
+        const wateredDate = parseLocalDate(iso);
+        if (!wateredDate) return;
+
+        dateInput.value = iso;
+        resetBtn.hidden = false;
+
+        const checkStart = addDays(wateredDate, 7);
+        const checkEnd = addDays(wateredDate, 10);
+
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((todayMidnight - wateredDate) / 86400000);
+
+        let statusNote = '';
+        if (diffDays === 0) {
+          statusNote = 'Logged today (' + formatNiceDate(wateredDate) + ').';
+        } else if (diffDays === 1) {
+          statusNote = 'Last watered yesterday (' + formatNiceDate(wateredDate) + ').';
+        } else if (diffDays > 1 && diffDays < 7) {
+          statusNote = 'Last watered ' + diffDays + ' days ago (' + formatNiceDate(wateredDate) + ').';
+        } else if (diffDays >= 7) {
+          statusNote = 'Last watered ' + diffDays + ' days ago — good time to peek at the roots!';
+        } else {
+          statusNote = 'Selected date: ' + formatNiceDate(wateredDate) + '.';
+        }
+
+        trackerOutput.innerHTML =
+          '<span style="color: var(--ink-secondary); font-size: 0.86rem;">' + statusNote + '</span>' +
+          '<span class="tracker-window">Next root check: ' +
+          formatNiceDate(checkStart) + ' – ' + formatNiceDate(checkEnd) +
+          '</span>';
+      }
+
+      function saveWaterDate(iso) {
+        try {
+          if (iso) {
+            localStorage.setItem(WATER_KEY, iso);
+          } else {
+            localStorage.removeItem(WATER_KEY);
+          }
+        } catch (e) {
+          /* localStorage unavailable in restricted contexts */
+        }
+        renderWaterTracker(iso);
+      }
+
+      todayBtn.addEventListener('click', () => {
+        saveWaterDate(toISODate(new Date()));
+      });
+
+      dateInput.addEventListener('change', () => {
+        saveWaterDate(dateInput.value || '');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        saveWaterDate('');
+      });
+
+      try {
+        const savedDate = localStorage.getItem(WATER_KEY);
+        if (savedDate) renderWaterTracker(savedDate);
+      } catch (e) {}
+
+      /* 3. First-Day Setup Checklist (persisted in localStorage) */
+      const CHECK_KEY = 'orchid_setup_checklist';
+      const checkboxes = document.querySelectorAll('#setup-checklist input[type="checkbox"]');
+
+      function loadChecklist() {
+        try {
+          const raw = localStorage.getItem(CHECK_KEY);
+          if (!raw) return;
+          const state = JSON.parse(raw);
+          checkboxes.forEach((cb) => {
+            const id = cb.getAttribute('data-check-id');
+            if (id && state[id]) cb.checked = true;
+          });
+        } catch (e) {}
+      }
+
+      function saveChecklist() {
+        try {
+          const state = {};
+          checkboxes.forEach((cb) => {
+            const id = cb.getAttribute('data-check-id');
+            if (id) state[id] = cb.checked;
+          });
+          localStorage.setItem(CHECK_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', saveChecklist));
+      loadChecklist();
+    })();
+  </script>
+</body>
+</html>
