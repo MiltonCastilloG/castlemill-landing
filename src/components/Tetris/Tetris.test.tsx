@@ -9,12 +9,12 @@ describe("Tetris", () => {
     process.env.NEXT_PUBLIC_TETRIS_ORIGIN = originalOrigin;
   });
 
-  it("embeds the microservice at the default origin with the transparent-embed query param", () => {
+  it("embeds the bundled static Tetris app by default with the embed query param", () => {
     delete process.env.NEXT_PUBLIC_TETRIS_ORIGIN;
 
     render(<Tetris />);
 
-    expect(screen.getByTitle("Tetris")).toHaveAttribute("src", "http://localhost:8587/?embed=1");
+    expect(screen.getByTitle("Tetris")).toHaveAttribute("src", "/tetris-app/index.html?embed=1");
   });
 
   it("builds the iframe src from a configured origin", () => {

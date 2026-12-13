@@ -21,6 +21,7 @@ const config = [
       "dist/**",
       "build/**",
       "next-env.d.ts",
+      "public/tetris-app/**",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript", "prettier"),

@@ -6,3 +6,4 @@ package-lock.json
 tsconfig.tsbuildinfo
 public/orchid/
 public/orchid.html
+public/tetris-app/

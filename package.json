@@ -11,6 +11,7 @@
     "export": "next build",
     "deploy:s3": "./scripts/deploy-s3.sh",
     "deploy:s3:cdn": "INVALIDATE_CDN=true ./scripts/deploy-s3.sh",
+    "update-tetris": "./scripts/update-tetris.sh",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
