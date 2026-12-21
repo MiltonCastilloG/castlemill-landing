@@ -27,7 +27,7 @@ npm run build
 ```
 
 `next.config.mjs` uses `output: "export"`, so `npm run build` generates the static site in `out/`.
-You can upload the contents of `out` to S3 for static hosting.
+You can upload the contents of `out/` to S3 for static hosting.
 
 ## Deploy script (S3)
 
