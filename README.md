@@ -7,13 +7,13 @@ Landing page for CastleMill project.
 Install dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
 Run the development server:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Then open `http://localhost:3000` in your browser.
@@ -23,10 +23,10 @@ Then open `http://localhost:3000` in your browser.
 Build static files for export:
 
 ```bash
-npm run build
+pnpm build
 ```
 
-`next.config.mjs` uses `output: "export"`, so `npm run build` generates the static site in `out/`.
+`next.config.mjs` uses `output: "export"`, so `pnpm build` generates the static site in `out/`.
 You can upload the contents of `out/` to S3 for static hosting.
 
 ## Deploy script (S3)
@@ -40,13 +40,13 @@ cp .env.example .env
 Then set your real values in `.env` and deploy:
 
 ```bash
-npm run deploy:s3
+pnpm deploy:s3
 ```
 
 With CloudFront invalidation (uses `CLOUDFRONT_DISTRIBUTION_ID` from `.env`):
 
 ```bash
-npm run deploy:s3:cdn
+pnpm deploy:s3:cdn
 ```
 
 The script auto-loads `.env`, defaults to AWS profile `personal`, and only invalidates CloudFront when running `deploy:s3:cdn`.

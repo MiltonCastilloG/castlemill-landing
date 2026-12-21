@@ -2,7 +2,7 @@ node_modules
 .next
 out
 coverage
-package-lock.json
+pnpm-lock.yaml
 tsconfig.tsbuildinfo
 public/orchid/
 public/orchid.html

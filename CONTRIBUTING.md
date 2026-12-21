@@ -6,13 +6,13 @@ For install, dev server, and static export to S3, see [README.md](README.md).
 
 ## Prerequisites
 
-- Node.js and npm (versions aligned with what the team uses for Next.js 15; lockfile is `package-lock.json`).
+- Node.js and pnpm (versions aligned with what the team uses for Next.js 15; lockfile is `pnpm-lock.yaml`).
 
 ## Local workflow
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 - App router entry: [app/](app/).
@@ -22,22 +22,22 @@ npm run dev
 
 Run these locally; extend this list here when we add CI or new scripts.
 
-| Command                 | Purpose                                 |
-| ----------------------- | --------------------------------------- |
-| `npm run lint`          | ESLint across the repo (`eslint .`)     |
-| `npm run format:check`  | Prettier formatting validation          |
-| `npm test`              | Unit/component tests with Vitest        |
-| `npm run test:coverage` | Coverage report + threshold enforcement |
-| `npx tsc --noEmit`      | TypeScript type-check                   |
-| `npm run build`         | Production build                        |
-| `npm run deploy:s3`     | Build + sync `out/` to S3               |
+| Command                  | Purpose                                 |
+| ------------------------ | --------------------------------------- |
+| `pnpm lint`              | ESLint across the repo (`eslint .`)     |
+| `pnpm format:check`      | Prettier formatting validation          |
+| `pnpm test`              | Unit/component tests with Vitest        |
+| `pnpm test:coverage`     | Coverage report + threshold enforcement |
+| `pnpm exec tsc --noEmit` | TypeScript type-check                   |
+| `pnpm build`             | Production build                        |
+| `pnpm deploy:s3`         | Build + sync `out/` to S3               |
 
-If you change static export behavior, run `npm run build` and confirm output under `out/` as in the README.
+If you change static export behavior, run `pnpm build` and confirm output under `out/` as in the README.
 Deploy values should live in local `.env` (you can use `.env.example` as template).
 
 ### Coverage policy
 
-Coverage is enforced with Vitest (`npm run test:coverage`) using V8 provider.
+Coverage is enforced with Vitest (`pnpm test:coverage`) using V8 provider.
 
 - Global thresholds: lines/statements `75`, functions `50`, branches `50`.
 - `src/features/**/*.{ts,tsx}`: lines/statements `90`, functions `80`, branches `70`.
@@ -140,7 +140,7 @@ Worktree folders use the slug only (e.g. `worktrees/hero-section`); the branch k
 
 ### After worktrees are created
 
-1. `cd worktrees/<slug> && npm install` in each new worktree (worktrees do not share `node_modules`).
+1. `cd worktrees/<slug> && pnpm install` in each new worktree (worktrees do not share `node_modules`).
 2. Open a new Cursor window rooted at the worktree path for isolated work.
 3. Run `/spec-maker` to define requirements, then `/plan-maker`, `/execute-plan`, `/review-execution`, and `/review-triage` (see below).
 4. Run the [checks before you open a PR](#checks-before-you-open-a-pr) from that worktree.
@@ -205,7 +205,7 @@ task-archive/<slug>/summary.yaml        # from /close-task
 # 2. Nicki persists task context with /current-task-update + a compact summary
 
 # 3. Install deps in each new worktree
-cd worktrees/hero-section && npm install
+cd worktrees/hero-section && pnpm install
 
 # 4. Define requirements
 /spec-maker worktrees/hero-section redesign hero with headline, subcopy, CTA using semantic Tailwind tokens
@@ -398,8 +398,8 @@ steps:
   - id: verify
     action: verify
     commands:
-      - npm run lint
-      - npm test -- Footer
+      - pnpm lint
+      - pnpm test -- Footer
 ```
 
 ### Layout

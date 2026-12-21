@@ -1,6 +1,6 @@
 // The tetris-clone-frp embed contract: appending `?embed=1` signals embedded
 // rendering. By default we serve the static bundle synced into
-// `public/tetris-app/` via `npm run update-tetris`. Setting
+// `public/tetris-app/` via `pnpm update-tetris`. Setting
 // `NEXT_PUBLIC_TETRIS_ORIGIN` overrides this to point at an external origin.
 const EMBED_QUERY_PARAM = "embed=1";
 
