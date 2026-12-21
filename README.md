@@ -43,7 +43,7 @@ Then set your real values in `.env` and deploy:
 pnpm deploy:s3
 ```
 
-With CloudFront invalidation (uses `CLOUDFRONT_DISTRIBUTION_ID` from `.env`):
+With CloudFront invalidation (uses `CLOUDFRONT_DISTRIBUTION_ID` or `CLOUDFRONT_DISTRIBUTION_IDS` from `.env`; comma-separated lists are supported):
 
 ```bash
 pnpm deploy:s3:cdn

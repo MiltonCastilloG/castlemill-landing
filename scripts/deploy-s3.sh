@@ -14,6 +14,7 @@ fi
 AWS_PROFILE="${AWS_PROFILE:-personal}"
 S3_BUCKET="${S3_BUCKET:-}"
 CLOUDFRONT_DISTRIBUTION_ID="${CLOUDFRONT_DISTRIBUTION_ID:-}"
+CLOUDFRONT_DISTRIBUTION_IDS="${CLOUDFRONT_DISTRIBUTION_IDS:-${CLOUDFRONT_DISTRIBUTION_ID}}"
 INVALIDATE_CDN="${INVALIDATE_CDN:-false}"
 
 if [[ -z "${S3_BUCKET}" ]]; then
@@ -43,22 +44,37 @@ for html_file in out/*.html; do
 done
 
 if [[ "${INVALIDATE_CDN}" == "true" ]]; then
-  if [[ -z "${CLOUDFRONT_DISTRIBUTION_ID}" ]]; then
-    echo "Error: CLOUDFRONT_DISTRIBUTION_ID is required when INVALIDATE_CDN=true."
-    echo "Set it in .env or run:"
-    echo "  CLOUDFRONT_DISTRIBUTION_ID=E123EXAMPLE pnpm deploy:s3:cdn"
+  if [[ -z "${CLOUDFRONT_DISTRIBUTION_IDS}" ]]; then
+    echo "Error: CLOUDFRONT_DISTRIBUTION_ID (or CLOUDFRONT_DISTRIBUTION_IDS) is required when INVALIDATE_CDN=true."
+    echo "Set it in .env (comma-separated for multiple distributions) or run:"
+    echo "  CLOUDFRONT_DISTRIBUTION_ID=E123EXAMPLE,E456EXAMPLE pnpm deploy:s3:cdn"
     exit 1
   fi
 
-  echo "Creating CloudFront invalidation for ${CLOUDFRONT_DISTRIBUTION_ID}..."
-  INVALIDATION_ID="$(aws cloudfront create-invalidation \
-    --distribution-id "${CLOUDFRONT_DISTRIBUTION_ID}" \
-    --paths "/*" \
-    --profile "${AWS_PROFILE}" \
-    --no-cli-pager \
-    --query "Invalidation.Id" \
-    --output text)"
-  echo "Invalidation created: ${INVALIDATION_ID}"
+  IFS=',' read -r -a RAW_DISTRIBUTION_IDS <<< "${CLOUDFRONT_DISTRIBUTION_IDS}"
+  INVALIDATED_ANY=false
+  for raw_id in "${RAW_DISTRIBUTION_IDS[@]}"; do
+    dist_id="${raw_id//[[:space:]]/}"
+    if [[ -z "${dist_id}" ]]; then
+      continue
+    fi
+
+    echo "Creating CloudFront invalidation for ${dist_id}..."
+    INVALIDATION_ID="$(aws cloudfront create-invalidation \
+      --distribution-id "${dist_id}" \
+      --paths "/*" \
+      --profile "${AWS_PROFILE}" \
+      --no-cli-pager \
+      --query "Invalidation.Id" \
+      --output text)"
+    echo "Invalidation created for ${dist_id}: ${INVALIDATION_ID}"
+    INVALIDATED_ANY=true
+  done
+
+  if [[ "${INVALIDATED_ANY}" != "true" ]]; then
+    echo "Error: No valid CloudFront distribution IDs found in CLOUDFRONT_DISTRIBUTION_IDS."
+    exit 1
+  fi
 fi
 
 echo "Deploy complete."
