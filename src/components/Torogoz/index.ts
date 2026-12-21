@@ -1,0 +1,1 @@
+export { TorogozIllustration } from "./TorogozIllustration";

@@ -91,4 +91,21 @@ describe("CurriculumFront", () => {
       expect(screen.getByText(language.levelKey)).toBeInTheDocument();
     });
   });
+
+  it("filters and auto-expands matching roles when selecting a technology pill", () => {
+    render(<CurriculumFront />);
+
+    const awsButton = screen.getByRole("button", { name: "AWS" });
+    fireEvent.click(awsButton);
+
+    expect(awsButton).toHaveAttribute("aria-pressed", "true");
+    curriculumExperienceItems[0].bulletKeys.forEach((bulletKey: CurriculumFrontKey) => {
+      expect(screen.getByText(bulletKey)).toBeInTheDocument();
+    });
+    expect(screen.queryByText(curriculumExperienceItems[1].bulletKeys[0])).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "clearFilter" }));
+    expect(awsButton).toHaveAttribute("aria-pressed", "false");
+    expect(screen.queryByText(curriculumExperienceItems[0].bulletKeys[0])).not.toBeInTheDocument();
+  });
 });

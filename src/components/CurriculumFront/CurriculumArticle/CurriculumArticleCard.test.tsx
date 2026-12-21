@@ -14,7 +14,7 @@ describe("CurriculumArticleCard", () => {
     const article = heading.closest("article");
     expect(article).toBeInTheDocument();
     expect(article).toHaveClass("rounded-2xl");
-    expect(article).toHaveClass("bg-secondary/45");
+    expect(article).toHaveClass("bg-surface/90");
   });
 
   it("merges extra classes", () => {
@@ -35,8 +35,8 @@ describe("CurriculumInsetCard", () => {
 
     const div = screen.getByText("Inset").closest("div");
     expect(div).toBeInTheDocument();
-    expect(div).toHaveClass("rounded-lg");
-    expect(div).toHaveClass("bg-lime-50/80");
+    expect(div).toHaveClass("border-b");
+    expect(div).toHaveClass("py-3");
   });
 
   it("renders as article when requested", () => {
@@ -44,6 +44,6 @@ describe("CurriculumInsetCard", () => {
 
     const article = screen.getByText("Inset Article").closest("article");
     expect(article).toBeInTheDocument();
-    expect(article).toHaveClass("rounded-lg");
+    expect(article).toHaveClass("border-b");
   });
 });

@@ -9,6 +9,14 @@ export const headerTranslations: TranslationObj = {
     en: "Theme",
     es: "Tema",
   },
+  lightTheme: {
+    en: "Light",
+    es: "Claro",
+  },
+  darkTheme: {
+    en: "Dark",
+    es: "Oscuro",
+  },
   brand: {
     en: "CastleMill",
     es: "CastleMill",

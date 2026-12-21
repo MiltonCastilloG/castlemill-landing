@@ -8,21 +8,66 @@ body {
 }
 
 body {
-  @apply antialiased;
+  @apply font-sans antialiased selection:bg-maquilishuat/20 selection:text-ink dark:selection:bg-maquilishuat-dark/30 dark:selection:text-ink-dark;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer utilities {
   /* Main app surfaces */
   .theme-body {
-    @apply bg-primary text-primary-text antialiased dark:bg-primary-dark dark:text-primary-textDark;
+    @apply bg-canvas text-ink antialiased dark:bg-canvas-dark dark:text-ink-dark;
   }
 
   .theme-page-gradient {
-    @apply bg-primary-surface dark:bg-primary-dark;
+    @apply bg-canvas dark:bg-canvas-dark;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(15, 124, 130, 0.07), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 92% 8%, rgba(200, 62, 107, 0.07), transparent 58%);
+  }
+
+  .dark .theme-page-gradient {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(60, 198, 196, 0.09), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 92% 8%, rgba(240, 114, 155, 0.08), transparent 58%);
   }
 
   /* Shared text role across multiple features */
   .theme-muted-text {
-    @apply text-primary-text dark:text-primary-mutedTextDark;
+    @apply text-ink-muted dark:text-ink-mutedDark;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-torogoz focus-visible:ring-offset-2 focus-visible:ring-offset-canvas dark:focus-visible:ring-torogoz-dark dark:focus-visible:ring-offset-canvas-dark;
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--tx, 48px), var(--ty, 72px)) rotate(var(--rot, 140deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-petal-drift {
+  animation: petal-drift 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal-drift {
+    animation: none;
+    opacity: 0;
   }
 }

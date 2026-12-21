@@ -16,6 +16,6 @@ export const navigationTranslations: TranslationObj & Record<NavId, Record<Langu
   },
   gallery: {
     en: "Gallery",
-    es: "Galeria",
+    es: "Galería",
   },
 };

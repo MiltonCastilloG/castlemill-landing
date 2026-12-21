@@ -17,14 +17,14 @@ type TechnicalSkillsSectionProps = {
 export function TechnicalSkillsSection({ title, t, items }: TechnicalSkillsSectionProps) {
   return (
     <CurriculumArticleCard>
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-black dark:text-teal-100">
-        {title}
-      </h2>
-      <dl className="mt-3 space-y-3 text-sm">
+      <h2 className="font-display text-xl font-bold text-ink dark:text-ink-dark">{title}</h2>
+      <dl className="mt-4 text-sm">
         {items.map((skill: SkillItem) => (
           <CurriculumInsetCard key={skill.labelKey}>
-            <dt className="font-semibold text-black dark:text-teal-100">{t(skill.labelKey)}</dt>
-            <dd className="mt-1 text-gray-700 dark:text-teal-200">{t(skill.valueKey)}</dd>
+            <dt className="font-semibold text-ink dark:text-ink-dark">{t(skill.labelKey)}</dt>
+            <dd className="mt-1 leading-relaxed text-ink-muted dark:text-ink-mutedDark">
+              {t(skill.valueKey)}
+            </dd>
           </CurriculumInsetCard>
         ))}
       </dl>
