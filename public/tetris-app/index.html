@@ -1,62 +1,162 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
-    <title>¡Tetris!</title>
+    <title>Tetris — Castlemill</title>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <link rel="stylesheet" type="text/css" href="./assets/css/index.css" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var q = new URLSearchParams(location.search);
+        if (q.has('embed') || window.self !== window.top) {
+          root.classList.add('embed');
+        }
+
+        function resolveTheme() {
+          var param = q.get('theme');
+          if (param === 'dark' || param === 'light') return param;
+          try {
+            if (
+              window.self !== window.top &&
+              window.parent &&
+              window.parent.document
+            ) {
+              return window.parent.document.documentElement.classList.contains(
+                'dark'
+              )
+                ? 'dark'
+                : 'light';
+            }
+          } catch (_) {}
+          try {
+            var stored = window.localStorage.getItem('theme');
+            if (stored === 'dark' || stored === 'light') return stored;
+          } catch (_) {}
+          return 'dark';
+        }
+
+        function applyTheme(theme) {
+          root.classList.toggle('dark', theme === 'dark');
+        }
+
+        applyTheme(resolveTheme());
+
+        try {
+          if (
+            window.self !== window.top &&
+            window.parent &&
+            window.parent.document
+          ) {
+            var observer = new MutationObserver(function () {
+              applyTheme(resolveTheme());
+            });
+            observer.observe(window.parent.document.documentElement, {
+              attributes: true,
+              attributeFilter: ['class'],
+            });
+          }
+        } catch (_) {}
+
+        window.addEventListener('storage', function (event) {
+          if (event.key === 'theme') applyTheme(resolveTheme());
+        });
+      })();
+    </script>
   </head>
   <body>
     <audio autoplay loop class="music">
       <source src="./assets/music/korobeiniki.mp3" type="audio/mpeg" />
     </audio>
-    <div class="js-menu-container row-container">
-      <div class="column-container">
-        <button class="js-game-start-btn game-start-btn initial-btn">
-          Play Game
-        </button>
-      </div>
-    </div>
-    <!-- MENU AND GAME CONTAINERS DIVISION -->
-    <div class="js-game-container game-container" style="visibility: hidden">
-      <div class="row-container">
-        <div class="left-side-container">
-          <div class="row-container hold-tetromino-container">
-            <div class="column-container">
-              <h3>Hold</h3>
-              <canvas class="js-hold-tetromino hold-tetromino"></canvas>
-            </div>
+    <main class="js-menu-container menu-shell row-container">
+      <section class="menu-card column-container" aria-label="Tetris menu">
+        <h1 class="menu-title">Tetris</h1>
+        <div class="menu-actions">
+          <button
+            type="button"
+            class="js-game-start-btn game-start-btn initial-btn btn-primary"
+          >
+            Play game
+          </button>
+        </div>
+        <div class="controls-help" aria-label="Keyboard controls">
+          <div class="controls-group">
+            <span class="control-item"><kbd>←</kbd><kbd>→</kbd> Move</span>
+            <span class="control-item"><kbd>↓</kbd> Soft drop</span>
+            <span class="control-item"><kbd>↑</kbd> Hard drop</span>
           </div>
-          <div class="row-container score-container">
-            <div class="column-container">
-              <h3>Score:</h3>
-              <h2 class="js-score score">0</h2>
-              <h3>Lines:</h3>
-              <h2 class="js-lines-score score">0</h2>
-            </div>
+          <div class="controls-group">
+            <span class="control-item"><kbd>A</kbd><kbd>S</kbd> Rotate</span>
+            <span class="control-item"><kbd>D</kbd> Hold</span>
+            <span class="control-item"><kbd>Space</kbd> Pause</span>
           </div>
         </div>
-        <canvas class="js-board board"></canvas>
-        <div class="right-side-container">
-          <div class="row-container upcomming-tetrominoes-container">
+      </section>
+    </main>
+    <!-- MENU AND GAME CONTAINERS DIVISION -->
+    <div class="js-game-container game-container" style="visibility: hidden">
+      <div class="row-container game-layout">
+        <aside class="side-rail">
+          <div
+            class="row-container panel-upcoming upcomming-tetrominoes-container"
+          >
             <div
               class="column-container js-upcomming-tetrominoes upcomming-tetrominoes"
             >
-              <h3>Upcoming</h3>
+              <h3 class="panel-label">Upcoming</h3>
               <canvas
                 class="js-upcomming-tetromino-queue upcomming-queue"
               ></canvas>
             </div>
           </div>
-          <div class="row-container">
+          <div class="row-container panel-hold hold-tetromino-container">
             <div class="column-container">
-              <button class="js-pause-btn board-btn pause-btn"></button>
+              <h3 class="panel-label">Hold</h3>
+              <canvas class="js-hold-tetromino hold-tetromino"></canvas>
             </div>
           </div>
-        </div>
+          <div class="row-container panel-controls pause-control-container">
+            <div class="column-container game-controls-dock">
+              <div class="mobile-control-tile">
+                <button
+                  type="button"
+                  class="js-pause-btn board-btn pause-btn"
+                  aria-label="Pause or resume game"
+                  title="Pause / Resume (Space)"
+                >
+                  <svg
+                    class="board-btn-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="row-container panel-score score-container">
+            <div class="column-container">
+              <h3 class="panel-label">Score</h3>
+              <h2 class="js-score score">0</h2>
+              <h3 class="panel-label">Lines</h3>
+              <h2 class="js-lines-score score">0</h2>
+            </div>
+          </div>
+        </aside>
+        <canvas class="js-board board panel-board"></canvas>
       </div>
     </div>
-    <script type="module" src="./assets/js/menu.js"></script>
+    <script type="module" src="./assets/js/game-render/menu.js"></script>
   </body>
 </html>

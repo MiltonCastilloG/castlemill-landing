@@ -1,9 +1,9 @@
-import { ENABLE_SERVER_SAVE } from './config/features.js';
+import { ENABLE_SERVER_SAVE } from '../config/features.js';
 import {
   createFreshGamePayload,
   createLoadedGamePayload,
   startGameLoop,
-} from './initGame.js';
+} from '../initGame.js';
 
 const showBoard = () => {
   document.querySelector('.music').play();
@@ -19,20 +19,25 @@ document.querySelector('.js-game-start-btn').addEventListener('click', () => {
 
 if (ENABLE_SERVER_SAVE) {
   const loadBtn = document.querySelector('.js-load-btn');
-  const gameHashInput = document.querySelector('.js-game-hash');
-  const gameHashBtn = document.querySelector('.js-game-hash-btn');
+  const hashInput = document.querySelector('.js-game-hash');
+  const hashBtn = document.querySelector('.js-game-hash-btn');
 
   const showInputForFetch = () => {
     loadBtn.style.display = 'none';
-    gameHashInput.style.visibility = 'visible';
-    gameHashBtn.style.visibility = 'visible';
+    const restoreForm = hashInput.closest('.restore-form');
+    if (restoreForm) {
+      restoreForm.classList.add('is-open');
+    }
+    hashInput.style.visibility = 'visible';
+    hashBtn.style.visibility = 'visible';
+    hashInput.focus();
   };
 
-  if (loadBtn && gameHashInput && gameHashBtn) {
+  if (loadBtn && hashInput && hashBtn) {
     loadBtn.addEventListener('click', showInputForFetch);
 
-    gameHashBtn.addEventListener('click', async () => {
-      const hash = gameHashInput.value;
+    hashBtn.addEventListener('click', async () => {
+      const hash = hashInput.value;
       const states = await createLoadedGamePayload(hash);
       showBoard();
       startGameLoop(states);
